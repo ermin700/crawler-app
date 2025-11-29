@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quotes Viewer</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 2rem; }
+        .quote { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid #ccc; border-radius: 5px; }
+        .author { font-weight: bold; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+    <h1>Quotes</h1>
+    {% for q in quotes %}
+    <div class="quote">
+        <p>{{ q['quote'] if 'quote' in q else q['url'] }}</p>
+        {% if 'author' in q %}
+        <p class="author">— {{ q['author'] }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</body>
+</html>

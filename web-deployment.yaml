@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quotes-web
+  namespace: crawler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quotes-web
+  template:
+    metadata:
+      labels:
+        app: quotes-web
+    spec:
+      containers:
+        - name: quotes-web
+          image: ermin700/app-crawler:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: MONGO_URI
+              value: "mongodb://mongo:27017/"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quotes-web
+  namespace: crawler
+spec:
+  selector:
+    app: quotes-web
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+  type: NodePort
